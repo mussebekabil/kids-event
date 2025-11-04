@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.turbo
+*.log
+.env
+.env.local
+.DS_Store
+coverage
+.git
+.gitignore
+README.md
