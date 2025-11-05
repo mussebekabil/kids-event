@@ -11,7 +11,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "clean": "turbo run clean && rm -rf node_modules",
     "db:migrate": "pnpm --filter database db:migrate",
-    "db:seed": "pnpm --filter database db:seed",
+    "db:seed": "pnpm --filter @kids-events/shared build && pnpm --filter database db:seed",
     "db:studio": "pnpm --filter database db:studio",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
