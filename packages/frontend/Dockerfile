@@ -1,4 +1,4 @@
-# Frontend Dockerfile
+# Frontend Dockerfile for Next.js
 FROM node:24-alpine AS base
 
 RUN npm install -g pnpm
@@ -23,22 +23,33 @@ COPY turbo.json ./
 # Build shared package
 RUN pnpm --filter @kids-events/shared build
 
-# Build frontend
+# Build Next.js app
 WORKDIR /app/packages/frontend
 RUN pnpm build
 
 # Production stage
-FROM node:24-alpine AS production
+FROM node:24-alpine AS runner
 
 RUN npm install -g pnpm
 
 WORKDIR /app
 
-COPY --from=base /app/packages/frontend/dist ./dist
-COPY --from=base /app/packages/frontend/package.json ./
+ENV NODE_ENV production
+ENV NEXT_TELEMETRY_DISABLED 1
 
-RUN pnpm install --prod
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
 
-EXPOSE 4321
+# Copy built application
+COPY --from=base /app/packages/frontend/public ./public
+COPY --from=base --chown=nextjs:nodejs /app/packages/frontend/.next/standalone ./
+COPY --from=base --chown=nextjs:nodejs /app/packages/frontend/.next/static ./.next/static
 
-CMD ["pnpm", "preview", "--host", "0.0.0.0"]
+USER nextjs
+
+EXPOSE 3001
+
+ENV PORT 3001
+ENV HOSTNAME "0.0.0.0"
+
+CMD ["node", "server.js"]

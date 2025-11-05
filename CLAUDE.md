@@ -20,13 +20,14 @@ It can use web scraping techniques to gather event data from multiple websites, 
 
 ## Technologies Used
 - **Monorepo Structure**: The project is organized as a monorepo to manage multiple packages and services efficiently.
-- **Frontend**: Built with React and Astro for a responsive and interactive user interface.
-- **Markdown Content**: Event descriptions and other content are managed using Markdown for easy editing and formatting.
-- **Backend**: Node.js with Express for handling API requests and server-side logic.
-- **Database**: PostgreSQL for storing event metadata and user information.
-
-- **Web Scraping**: Puppeteer or Cheerio for scraping event data from various websites.
-- **package Management**: pnpm for efficient dependency management and faster installations. 
-- **Multilingual Support**: The app supports multiple languages to cater to a diverse user base.
+- **Frontend**: Built with Next.js 14 and React for a responsive and interactive user interface with server-side rendering.
+- **Backend**: Node.js 24 with Express for handling API requests and server-side logic.
+- **Database**: PostgreSQL 15 for storing event metadata and user information.
+- **ORM**: Prisma for type-safe database access and migrations.
+- **Caching**: Redis for caching and session management.
+- **Web Scraping**: Puppeteer and Cheerio for scraping event data from various websites.
+- **Package Management**: pnpm for efficient dependency management and faster installations.
+- **Styling**: Tailwind CSS for responsive and modern UI design.
+- **State Management**: Zustand for client-side state management.
 - **Deployment**: Docker for containerization and easy deployment across different environments.
 - **Version Control**: Git for source code management and collaboration.

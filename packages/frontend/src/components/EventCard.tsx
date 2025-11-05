@@ -1,3 +1,6 @@
+'use client';
+
+import Link from 'next/link';
 import type { Event } from '@kids-events/shared';
 
 interface EventCardProps {
@@ -55,12 +58,12 @@ export function EventCard({ event }: EventCardProps) {
           </div>
         </div>
 
-        <a
+        <Link
           href={`/events/${event.id}`}
           className="mt-4 block w-full text-center bg-primary-600 text-white py-2 rounded-md hover:bg-primary-700 transition-colors"
         >
           View Details
-        </a>
+        </Link>
       </div>
     </div>
   );

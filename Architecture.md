@@ -6,7 +6,7 @@ This document outlines the technical architecture for a web application designed
 
 **Key Characteristics:**
 - Monorepo structure for efficient multi-package management
-- Modern React/Astro frontend with responsive design
+- Modern Next.js + React frontend with server-side rendering
 - Node.js/Express backend with PostgreSQL database
 - Automated web scraping for event aggregation
 - Scalable, containerized deployment using Docker
@@ -70,7 +70,7 @@ graph TB
     end
 
     subgraph "CDN/Static Assets"
-        C[Astro Static Pages]
+        C[Next.js Pages]
         D[React Components]
     end
 
@@ -157,12 +157,13 @@ graph TB
 ## Technology Stack
 
 ### Frontend
-- **Framework**: Astro (for static page generation and performance)
-- **UI Library**: React (for interactive components)
-- **Styling**: Tailwind CSS or CSS Modules
-- **State Management**: React Context API / Zustand
+- **Framework**: Next.js 14 (for server-side rendering and static generation)
+- **UI Library**: React 18 (for interactive components)
+- **Styling**: Tailwind CSS
+- **State Management**: Zustand
 - **Form Handling**: React Hook Form
-- **HTTP Client**: Axios / Fetch API
+- **HTTP Client**: Axios
+- **Type Safety**: TypeScript
 
 ### Backend
 - **Runtime**: Node.js (LTS version)
@@ -482,7 +483,7 @@ Response:
 
 ## Frontend Architecture
 
-### Astro + React Integration
+### Next.js App Router Structure
 
 ```
 packages/frontend/
@@ -490,46 +491,53 @@ packages/frontend/
 │   ├── images/
 │   └── favicon.ico
 ├── src/
-│   ├── pages/              # Astro pages (file-based routing)
-│   │   ├── index.astro     # Landing page
+│   ├── app/                # Next.js App Router
+│   │   ├── layout.tsx      # Root layout
+│   │   ├── page.tsx        # Landing page
+│   │   ├── globals.css     # Global styles
 │   │   ├── events/
-│   │   │   ├── index.astro
-│   │   │   └── [id].astro
-│   │   ├── search.astro
-│   │   └── dashboard.astro
+│   │   │   ├── page.tsx    # Events listing
+│   │   │   └── [id]/
+│   │   │       └── page.tsx # Event details
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   └── dashboard/
+│   │       └── page.tsx
 │   ├── components/         # React components
 │   │   ├── EventCard.tsx
 │   │   ├── SearchFilters.tsx
 │   │   ├── EventList.tsx
-│   │   ├── Map.tsx
-│   │   └── Layout/
+│   │   ├── Navbar.tsx
+│   │   └── Map.tsx
 │   ├── hooks/              # Custom React hooks
 │   │   ├── useEvents.ts
 │   │   ├── useAuth.ts
 │   │   └── useSearch.ts
-│   ├── stores/             # State management
+│   ├── stores/             # State management (Zustand)
 │   │   ├── authStore.ts
 │   │   └── searchStore.ts
 │   ├── services/           # API clients
-│   │   ├── eventService.ts
-│   │   └── authService.ts
-│   ├── utils/
+│   │   └── api.ts
+│   ├── lib/                # Utilities
 │   │   ├── dateFormat.ts
 │   │   └── validation.ts
 │   └── types/
 │       └── index.ts
-├── astro.config.mjs
+├── next.config.js
+├── tailwind.config.js
+├── postcss.config.js
 ├── tsconfig.json
 └── package.json
 ```
 
 ### Key Frontend Features
 
-1. **Static Generation**: Astro generates static HTML for better SEO and performance
-2. **Island Architecture**: React components hydrated only when needed
-3. **Responsive Design**: Mobile-first approach with Tailwind CSS
-4. **Progressive Enhancement**: Works without JavaScript, enhanced with it
-5. **Image Optimization**: Astro's built-in image optimization
+1. **Server-Side Rendering**: Next.js provides SSR for better SEO and initial load performance
+2. **App Router**: Modern file-based routing with layouts and nested routes
+3. **React Server Components**: Optimized rendering with server and client components
+4. **Responsive Design**: Mobile-first approach with Tailwind CSS
+5. **Image Optimization**: Next.js built-in Image component for automatic optimization
+6. **API Routes**: Optional API routes for BFF (Backend for Frontend) pattern
 
 ---
 
@@ -1051,7 +1059,7 @@ graph TB
 ```
 project-x/
 ├── packages/
-│   ├── frontend/          # Astro + React app
+│   ├── frontend/          # Next.js + React app
 │   ├── api/               # Express API
 │   ├── scraper/           # Web scraping service
 │   ├── database/          # Database schemas & migrations
@@ -1311,7 +1319,7 @@ pnpm docker:logs           # View logs
 
 ## Conclusion
 
-This architecture document provides a comprehensive blueprint for building a scalable, maintainable kids' event finder application for Finland. The monorepo structure with Astro, React, Express, and PostgreSQL provides a modern, performant stack suitable for both MVP and future scaling.
+This architecture document provides a comprehensive blueprint for building a scalable, maintainable kids' event finder application for Finland. The monorepo structure with Next.js, React, Express, and PostgreSQL provides a modern, performant stack suitable for both MVP and future scaling.
 
 **Key Success Factors:**
 1. Start with MVP features and iterate

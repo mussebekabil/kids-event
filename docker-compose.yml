@@ -51,7 +51,7 @@ services:
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET:-dev_jwt_secret_change_in_production}
       REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET:-dev_refresh_secret_change_in_production}
-      FRONTEND_URL: http://localhost:4321
+      FRONTEND_URL: http://localhost:3001
     depends_on:
       postgres:
         condition: service_healthy
@@ -96,22 +96,23 @@ services:
     networks:
       - kids-events-network
 
-  # Frontend
+  # Frontend (Next.js)
   frontend:
     build:
       context: .
       dockerfile: packages/frontend/Dockerfile
     container_name: kids-events-frontend
     environment:
-      PUBLIC_API_URL: http://localhost:3000/api/v1
+      NEXT_PUBLIC_API_URL: http://localhost:3000/api/v1
     ports:
-      - "4321:4321"
+      - "3001:3001"
     volumes:
       - ./packages/frontend:/app/packages/frontend
       - ./packages/shared:/app/packages/shared
       - /app/node_modules
       - /app/packages/frontend/node_modules
       - /app/packages/shared/node_modules
+      - /app/packages/frontend/.next
     networks:
       - kids-events-network
     depends_on:

@@ -1,10 +1,12 @@
+'use client';
+
 import { useState, useEffect } from 'react';
-import { eventApi } from '../services/api';
+import { eventApi } from '@/services/api';
 import { EventCard } from './EventCard';
 import { SearchFilters } from './SearchFilters';
 import type { Event, EventSearchParams } from '@kids-events/shared';
 
-export default function EventList() {
+export function EventList() {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -31,17 +33,17 @@ export default function EventList() {
 
   if (loading) {
     return (
-      <div class="text-center py-12">
-        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-        <p class="mt-4 text-gray-600">Loading events...</p>
+      <div className="text-center py-12">
+        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+        <p className="mt-4 text-gray-600">Loading events...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div class="text-center py-12">
-        <p class="text-red-600">{error}</p>
+      <div className="text-center py-12">
+        <p className="text-red-600">{error}</p>
       </div>
     );
   }
@@ -50,15 +52,15 @@ export default function EventList() {
     <div>
       <SearchFilters params={searchParams} onParamsChange={setSearchParams} />
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {events.map((event) => (
           <EventCard key={event.id} event={event} />
         ))}
       </div>
 
       {events.length === 0 && (
-        <div class="text-center py-12">
-          <p class="text-gray-600">No events found. Try adjusting your filters.</p>
+        <div className="text-center py-12">
+          <p className="text-gray-600">No events found. Try adjusting your filters.</p>
         </div>
       )}
     </div>

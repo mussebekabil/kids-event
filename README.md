@@ -20,10 +20,11 @@ A web application to help parents find local events and activities for children 
 ## Technology Stack
 
 - **Monorepo**: pnpm workspaces + Turborepo
-- **Frontend**: Astro + React + Tailwind CSS
+- **Frontend**: Next.js 14 + React + Tailwind CSS
 - **Backend**: Node.js 24 + Express + TypeScript
 - **Database**: PostgreSQL 15 + Prisma ORM
 - **Cache**: Redis 7
+- **State Management**: Zustand
 - **Web Scraping**: Puppeteer + Cheerio
 - **Deployment**: Docker + Docker Compose
 
@@ -32,7 +33,7 @@ A web application to help parents find local events and activities for children 
 ```
 project-x/
 ├── packages/
-│   ├── frontend/         # Astro + React frontend
+│   ├── frontend/         # Next.js + React frontend
 │   ├── api/              # Express backend API
 │   ├── database/         # Prisma schema and migrations
 │   ├── scraper/          # Web scraping service
@@ -79,7 +80,7 @@ project-x/
    - PostgreSQL on port 5432
    - Redis on port 6379
    - API on port 3000
-   - Frontend on port 4321
+   - Frontend on port 3001
    - Scraper service
 
 5. **Run database migrations**
@@ -112,7 +113,7 @@ pnpm --filter @kids-events/scraper dev
 ```
 
 #### Access services
-- **Frontend**: http://localhost:4321
+- **Frontend**: http://localhost:3001
 - **API**: http://localhost:3000/api/v1
 - **API Health Check**: http://localhost:3000/api/v1/health
 
