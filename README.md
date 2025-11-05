@@ -71,7 +71,7 @@ project-x/
    # Edit .env with your configuration
    ```
 
-4. **Start services with Docker**
+4. **Start PostgreSQL and Redis with Docker**
    ```bash
    pnpm docker:up
    ```
@@ -79,9 +79,6 @@ project-x/
    This will start:
    - PostgreSQL on port 5432
    - Redis on port 6379
-   - API on port 3000
-   - Frontend on port 3001
-   - Scraper service
 
 5. **Run database migrations**
    ```bash
@@ -95,27 +92,43 @@ project-x/
 
 ### Development
 
-#### Run all services in development mode
+#### Recommended: Run services locally (better DX with hot reload)
+
+1. **Start databases** (if not already running)
+   ```bash
+   pnpm docker:up
+   ```
+
+2. **Run all services**
+   ```bash
+   pnpm dev
+   ```
+
+   Or run specific packages:
+   ```bash
+   # Frontend only
+   pnpm --filter @kids-events/frontend dev
+
+   # API only
+   pnpm --filter @kids-events/api dev
+
+   # Scraper only
+   pnpm --filter @kids-events/scraper dev
+   ```
+
+#### Alternative: Run everything in Docker
+
 ```bash
-pnpm dev
+docker compose -f docker-compose.dev.yml up --build
 ```
 
-#### Run specific packages
-```bash
-# Frontend only
-pnpm --filter @kids-events/frontend dev
-
-# API only
-pnpm --filter @kids-events/api dev
-
-# Scraper only
-pnpm --filter @kids-events/scraper dev
-```
+This runs all services (PostgreSQL, Redis, API, Frontend, Scraper) in Docker containers.
 
 #### Access services
 - **Frontend**: http://localhost:3001
 - **API**: http://localhost:3000/api/v1
 - **API Health Check**: http://localhost:3000/api/v1/health
+- **Prisma Studio**: Run `pnpm db:studio` (when running locally)
 
 ### Building for Production
 

@@ -1,5 +1,5 @@
 # Scraper Dockerfile
-FROM node:24-alpine AS base
+FROM node:24-alpine
 
 # Install Chromium for Puppeteer
 RUN apk add --no-cache \
@@ -14,20 +14,22 @@ RUN apk add --no-cache \
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
+# Install pnpm
 RUN npm install -g pnpm
 
 WORKDIR /app
 
 # Copy root package files
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml* ./
+COPY package.json pnpm-workspace.yaml ./
+COPY pnpm-lock.yaml* ./
 
 # Copy package.json files
 COPY packages/scraper/package.json ./packages/scraper/
 COPY packages/shared/package.json ./packages/shared/
 COPY packages/database/package.json ./packages/database/
 
-# Install dependencies
-RUN pnpm install --frozen-lockfile
+# Install all dependencies
+RUN pnpm install
 
 # Copy source code
 COPY packages/scraper ./packages/scraper
@@ -39,11 +41,12 @@ COPY turbo.json ./
 WORKDIR /app/packages/database
 RUN pnpm db:generate
 
-# Build packages
+# Build shared package
 WORKDIR /app
 RUN pnpm --filter @kids-events/shared build
-RUN pnpm --filter @kids-events/scraper build
 
+# Set working directory to scraper
 WORKDIR /app/packages/scraper
 
-CMD ["node", "dist/index.js"]
+# Run scraper
+CMD ["pnpm", "dev"]
