@@ -9,7 +9,9 @@
       "Bash(cat:*)",
       "Bash(mkdir:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(pnpm --filter database db:generate:*)",
+      "Bash(pnpm install:*)"
     ],
     "deny": [],
     "ask": []

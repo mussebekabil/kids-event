@@ -17,6 +17,7 @@
     "db:push": "dotenv -e ../../.env -- prisma db push"
   },
   "dependencies": {
+    "@kids-events/shared": "workspace:*",
     "@prisma/client": "^5.7.0"
   },
   "devDependencies": {
