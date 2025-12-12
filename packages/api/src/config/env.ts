@@ -1,8 +1,10 @@
 import dotenv from 'dotenv';
 import { z } from 'zod';
+import { resolve } from 'path';
 
-// Load environment variables
-dotenv.config();
+// Load environment variables from root directory (two levels up from package directory)
+const envPath = resolve(process.cwd(), '../../.env');
+dotenv.config({ path: envPath });
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),

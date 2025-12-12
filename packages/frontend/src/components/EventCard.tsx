@@ -16,6 +16,14 @@ export function EventCard({ event }: EventCardProps) {
     });
   };
 
+  // Handle both nested and flat structures from API
+  const priceType = (event as any).priceType || event.price?.type;
+  const priceAmount = (event as any).priceAmount || event.price?.amount;
+  const priceCurrency = (event as any).priceCurrency || event.price?.currency;
+  const locationCity = (event as any).locationCity || event.location?.city;
+  const ageMin = (event as any).ageMin ?? event.ageRange?.min;
+  const ageMax = (event as any).ageMax ?? event.ageRange?.max;
+
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
       {event.imageUrl && (
@@ -30,11 +38,11 @@ export function EventCard({ event }: EventCardProps) {
           <span className="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm font-medium">
             {event.category}
           </span>
-          {event.price.type === 'free' ? (
+          {priceType === 'free' ? (
             <span className="text-green-600 font-semibold">Free</span>
           ) : (
             <span className="text-gray-600">
-              {event.price.amount} {event.price.currency}
+              {priceAmount} {priceCurrency}
             </span>
           )}
         </div>
@@ -48,14 +56,18 @@ export function EventCard({ event }: EventCardProps) {
             <span className="mr-2">📅</span>
             <span>{formatDate(event.startDate)}</span>
           </div>
-          <div className="flex items-center">
-            <span className="mr-2">📍</span>
-            <span>{event.location.city}</span>
-          </div>
-          <div className="flex items-center">
-            <span className="mr-2">👶</span>
-            <span>Ages {event.ageRange.min}-{event.ageRange.max}</span>
-          </div>
+          {locationCity && (
+            <div className="flex items-center">
+              <span className="mr-2">📍</span>
+              <span>{locationCity}</span>
+            </div>
+          )}
+          {ageMin !== undefined && ageMax !== undefined && (
+            <div className="flex items-center">
+              <span className="mr-2">👶</span>
+              <span>Ages {ageMin}-{ageMax}</span>
+            </div>
+          )}
         </div>
 
         <Link

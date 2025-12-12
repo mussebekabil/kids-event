@@ -59,6 +59,20 @@ export default function EventDetailPage() {
     });
   };
 
+  // Handle both nested and flat structures from API
+  const priceType = (event as any).priceType || event.price?.type;
+  const priceAmount = (event as any).priceAmount || event.price?.amount;
+  const priceCurrency = (event as any).priceCurrency || event.price?.currency;
+  const locationName = (event as any).locationName || event.location?.name;
+  const locationAddress = (event as any).locationAddress || event.location?.address;
+  const locationCity = (event as any).locationCity || event.location?.city;
+  const ageMin = (event as any).ageMin ?? event.ageRange?.min;
+  const ageMax = (event as any).ageMax ?? event.ageRange?.max;
+  const organizerName = (event as any).organizerName || event.organizer?.name;
+  const organizerEmail = (event as any).organizerEmail || event.organizer?.email;
+  const organizerPhone = (event as any).organizerPhone || event.organizer?.phone;
+  const organizerWebsite = (event as any).organizerWebsite || event.organizer?.website;
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -75,11 +89,11 @@ export default function EventDetailPage() {
             <span className="px-4 py-2 bg-primary-100 text-primary-800 rounded-full text-sm font-medium">
               {event.category}
             </span>
-            {event.price.type === 'free' ? (
+            {priceType === 'free' ? (
               <span className="text-2xl text-green-600 font-semibold">Free</span>
             ) : (
               <span className="text-2xl text-gray-900 font-semibold">
-                {event.price.amount} {event.price.currency}
+                {priceAmount} {priceCurrency}
               </span>
             )}
           </div>
@@ -102,41 +116,45 @@ export default function EventDetailPage() {
               </div>
             </div>
 
-            <div className="flex items-start">
-              <span className="text-2xl mr-4">📍</span>
-              <div>
-                <p className="font-semibold text-gray-900">Location</p>
-                <p className="text-gray-600">{event.location.name}</p>
-                <p className="text-gray-500 text-sm">{event.location.address}</p>
-                <p className="text-gray-500 text-sm">{event.location.city}</p>
+            {(locationName || locationAddress || locationCity) && (
+              <div className="flex items-start">
+                <span className="text-2xl mr-4">📍</span>
+                <div>
+                  <p className="font-semibold text-gray-900">Location</p>
+                  {locationName && <p className="text-gray-600">{locationName}</p>}
+                  {locationAddress && <p className="text-gray-500 text-sm">{locationAddress}</p>}
+                  {locationCity && <p className="text-gray-500 text-sm">{locationCity}</p>}
+                </div>
               </div>
-            </div>
+            )}
 
-            <div className="flex items-start">
-              <span className="text-2xl mr-4">👶</span>
-              <div>
-                <p className="font-semibold text-gray-900">Age Range</p>
-                <p className="text-gray-600">
-                  Suitable for ages {event.ageRange.min} to {event.ageRange.max}
-                </p>
+            {ageMin !== undefined && ageMax !== undefined && (
+              <div className="flex items-start">
+                <span className="text-2xl mr-4">👶</span>
+                <div>
+                  <p className="font-semibold text-gray-900">Age Range</p>
+                  <p className="text-gray-600">
+                    Suitable for ages {ageMin} to {ageMax}
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
 
-            {event.organizer.name && (
+            {organizerName && (
               <div className="flex items-start">
                 <span className="text-2xl mr-4">👥</span>
                 <div>
                   <p className="font-semibold text-gray-900">Organizer</p>
-                  <p className="text-gray-600">{event.organizer.name}</p>
-                  {event.organizer.email && (
-                    <p className="text-gray-500 text-sm">{event.organizer.email}</p>
+                  <p className="text-gray-600">{organizerName}</p>
+                  {organizerEmail && (
+                    <p className="text-gray-500 text-sm">{organizerEmail}</p>
                   )}
-                  {event.organizer.phone && (
-                    <p className="text-gray-500 text-sm">{event.organizer.phone}</p>
+                  {organizerPhone && (
+                    <p className="text-gray-500 text-sm">{organizerPhone}</p>
                   )}
-                  {event.organizer.website && (
+                  {organizerWebsite && (
                     <a
-                      href={event.organizer.website}
+                      href={organizerWebsite}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-primary-600 hover:underline text-sm"

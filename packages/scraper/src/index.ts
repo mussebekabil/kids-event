@@ -1,6 +1,11 @@
+import dotenv from 'dotenv';
+import { resolve } from 'path';
 import { prisma } from '@kids-events/database';
 import { ExampleScraper } from './scrapers/ExampleScraper.js';
 import { logger } from './utils/logger.js';
+
+// Load environment variables from root directory (two levels up from package directory)
+dotenv.config({ path: resolve(process.cwd(), '../../.env') });
 
 async function main() {
   logger.info('Starting scraper service');

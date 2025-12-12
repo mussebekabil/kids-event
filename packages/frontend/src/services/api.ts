@@ -49,8 +49,8 @@ export const authApi = {
   register: (data: { email: string; password: string; firstName: string; lastName: string }) =>
     api.post<AuthResponse>('/auth/register', data).then((res) => res.data),
 
-  login: (email: string, password: string) =>
-    api.post<AuthResponse>('/auth/login', { email, password }).then((res) => res.data),
+  login: (data: { email: string; password: string }) =>
+    api.post<AuthResponse>('/auth/login', data).then((res) => res.data),
 };
 
 export const userApi = {

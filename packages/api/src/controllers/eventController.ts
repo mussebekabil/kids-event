@@ -5,7 +5,15 @@ import { eventService } from '../services/eventService.js';
 export class EventController {
   async searchEvents(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const result = await eventService.searchEvents(req.query as any);
+      const { page, limit, ...otherParams } = req.query;
+
+      const params = {
+        ...otherParams,
+        page: page ? parseInt(page as string, 10) : undefined,
+        limit: limit ? parseInt(limit as string, 10) : undefined,
+      };
+
+      const result = await eventService.searchEvents(params as any);
       res.json({
         data: result.events,
         pagination: result.pagination,
